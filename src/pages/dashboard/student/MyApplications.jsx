@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import Swal from 'sweetalert2';
 import api from '../../../utils/axios';
 
 const MyApplications = () => {
@@ -25,17 +26,30 @@ const MyApplications = () => {
     }
   };
 
-  const handleDelete = async (appId) => {
-    if (!window.confirm('Are you sure you want to delete this application?')) {
-      return;
-    }
+  const handleDelete = (appId) => {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'This application will be permanently deleted.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete it!'
+    }).then(async (result) => {
+      if (!result.isConfirmed) return;
 
-    try {
-      await api.delete(`/applications/${appId}`);
-      fetchApplications();
-    } catch (error) {
-      alert(error.response?.data?.message || 'Error deleting application');
-    }
+      try {
+        await api.delete(`/applications/${appId}`);
+        fetchApplications();
+        Swal.fire('Deleted!', 'The application has been deleted.', 'success');
+      } catch (error) {
+        Swal.fire(
+          'Error',
+          error.response?.data?.message || 'Error deleting application',
+          'error'
+        );
+      }
+    });
   };
 
   const handlePay = (appId) => {

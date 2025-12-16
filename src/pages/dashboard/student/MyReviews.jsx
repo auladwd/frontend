@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Swal from 'sweetalert2';
 import { useAuth } from '../../../context/AuthContext';
 import api from '../../../utils/axios';
 
@@ -75,17 +76,30 @@ const MyReviews = () => {
     }
   };
 
-  const handleDelete = async (reviewId) => {
-    if (!window.confirm('Are you sure you want to delete this review?')) {
-      return;
-    }
+  const handleDelete = (reviewId) => {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'You will not be able to recover this review!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete it!'
+    }).then(async (result) => {
+      if (!result.isConfirmed) return;
 
-    try {
-      await api.delete(`/reviews/${reviewId}`);
-      fetchReviews();
-    } catch (error) {
-      alert('Error deleting review');
-    }
+      try {
+        await api.delete(`/reviews/${reviewId}`);
+        fetchReviews();
+        Swal.fire('Deleted!', 'The review has been deleted.', 'success');
+      } catch (error) {
+        Swal.fire(
+          'Error',
+          error.response?.data?.message || 'Error deleting review',
+          'error'
+        );
+      }
+    });
   };
 
   const openEditModal = (review) => {

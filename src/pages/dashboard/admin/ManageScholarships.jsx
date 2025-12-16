@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Swal from 'sweetalert2';
 import api from '../../../utils/axios';
 
 const ManageScholarships = () => {
@@ -21,17 +22,26 @@ const ManageScholarships = () => {
     }
   };
 
-  const handleDelete = async id => {
-    if (!window.confirm('Are you sure you want to delete this scholarship?')) {
-      return;
-    }
+  const handleDelete = id => {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'This scholarship will be permanently deleted.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete it!'
+    }).then(async (result) => {
+      if (!result.isConfirmed) return;
 
-    try {
-      await api.delete(`/scholarships/${id}`);
-      fetchScholarships();
-    } catch (error) {
-      alert('Error deleting scholarship');
-    }
+      try {
+        await api.delete(`/scholarships/${id}`);
+        fetchScholarships();
+        Swal.fire('Deleted!', 'The scholarship has been deleted.', 'success');
+      } catch (error) {
+        Swal.fire('Error', 'Error deleting scholarship', 'error');
+      }
+    });
   };
 
   if (loading) {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Swal from 'sweetalert2';
 import api from '../../../utils/axios';
 
 const ManageUsers = () => {
@@ -32,17 +33,26 @@ const ManageUsers = () => {
     }
   };
 
-  const handleDelete = async (userId) => {
-    if (!window.confirm('Are you sure you want to delete this user?')) {
-      return;
-    }
+  const handleDelete = (userId) => {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'This user account will be permanently deleted.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete user!'
+    }).then(async (result) => {
+      if (!result.isConfirmed) return;
 
-    try {
-      await api.delete(`/users/${userId}`);
-      fetchUsers();
-    } catch (error) {
-      alert('Error deleting user');
-    }
+      try {
+        await api.delete(`/users/${userId}`);
+        fetchUsers();
+        Swal.fire('Deleted!', 'The user has been deleted.', 'success');
+      } catch (error) {
+        Swal.fire('Error', 'Error deleting user', 'error');
+      }
+    });
   };
 
   if (loading) {
