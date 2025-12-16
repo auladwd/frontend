@@ -34,7 +34,7 @@ project/
 └── README.md
 ```
 
-Live Link: `https://chimerical-pudding-7f5c5f.netlify.app`
+Live Link: https://chimerical-pudding-7f5c5f.netlify.app
 
 ## Features
 
