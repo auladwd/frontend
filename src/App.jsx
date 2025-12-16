@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Elements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import MainLayout from './layouts/MainLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import Home from './pages/Home';
@@ -46,19 +48,79 @@ function App() {
             </Route>
 
             {/* Private Routes */}
-            <Route path="/dashboard" element={<PrivateRoute><DashboardLayout /></PrivateRoute>}>
-              <Route path="admin/*" element={<PrivateRoute role="Admin"><AdminDashboard /></PrivateRoute>} />
-              <Route path="moderator/*" element={<PrivateRoute role="Moderator"><ModeratorDashboard /></PrivateRoute>} />
-              <Route path="student/*" element={<PrivateRoute><StudentDashboard /></PrivateRoute>} />
+            <Route
+              path="/dashboard"
+              element={
+                <PrivateRoute>
+                  <DashboardLayout />
+                </PrivateRoute>
+              }
+            >
+              <Route
+                path="admin/*"
+                element={
+                  <PrivateRoute role="Admin">
+                    <AdminDashboard />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="moderator/*"
+                element={
+                  <PrivateRoute role="Moderator">
+                    <ModeratorDashboard />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="student/*"
+                element={
+                  <PrivateRoute>
+                    <StudentDashboard />
+                  </PrivateRoute>
+                }
+              />
             </Route>
 
-            <Route path="/checkout/:applicationId" element={<PrivateRoute><Checkout /></PrivateRoute>} />
-            <Route path="/payment/success" element={<PrivateRoute><PaymentSuccess /></PrivateRoute>} />
-            <Route path="/payment/failed" element={<PrivateRoute><PaymentFailed /></PrivateRoute>} />
+            <Route
+              path="/checkout/:applicationId"
+              element={
+                <PrivateRoute>
+                  <Checkout />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/payment/success"
+              element={
+                <PrivateRoute>
+                  <PaymentSuccess />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/payment/failed"
+              element={
+                <PrivateRoute>
+                  <PaymentFailed />
+                </PrivateRoute>
+              }
+            />
 
             {/* 404 */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <ToastContainer
+            position="top-right"
+            autoClose={3000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme="colored"
+          />
         </Router>
       </Elements>
     </AuthProvider>

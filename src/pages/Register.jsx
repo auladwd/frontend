@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
 
 const Register = () => {
@@ -39,6 +40,7 @@ const Register = () => {
     const passwordError = validatePassword(formData.password);
     if (passwordError) {
       setError(passwordError);
+      toast.error(passwordError);
       return;
     }
 
@@ -54,9 +56,11 @@ const Register = () => {
     );
 
     if (result.success) {
+      toast.success('Registration successful');
       navigate('/');
     } else {
       setError(result.error || 'Registration failed');
+      toast.error(result.error || 'Registration failed');
     }
     setLoading(false);
   };
@@ -68,9 +72,11 @@ const Register = () => {
 
     const result = await loginWithGoogle();
     if (result.success) {
+      toast.success('Logged in with Google');
       navigate('/');
     } else {
       setError(result.error || 'Google login failed');
+      toast.error(result.error || 'Google login failed');
     }
     setLoading(false);
   };
