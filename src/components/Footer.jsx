@@ -46,19 +46,19 @@ const Footer = () => {
             Home
           </Link>
           <Link
-            to="#"
+            to="/scholarships"
             className="link link-hover hover:text-primary transition-colors"
           >
             All Scholarships
           </Link>
           <Link
-            to="#"
+            to="/blog"
             className="link link-hover hover:text-primary transition-colors"
           >
-            About Us
+            Blog
           </Link>
           <Link
-            to="#"
+            to="/contact"
             className="link link-hover hover:text-primary transition-colors"
           >
             Contact

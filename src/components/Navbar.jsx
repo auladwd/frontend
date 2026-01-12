@@ -1,9 +1,11 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
 
   const handleLogout = () => {
     logout();
@@ -74,11 +76,51 @@ const Navbar = () => {
                 All Scholarships
               </NavLink>
             </li>
+            <li>
+              <NavLink to="/blog" className={navLinkClass}>
+                Blog
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/contact" className={navLinkClass}>
+                Contact
+              </NavLink>
+            </li>
           </ul>
         </div>
 
         {/* Right Side */}
         <div className="navbar-end gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            }
+            className="btn btn-ghost btn-circle hover:bg-base-200"
+          >
+            {theme === 'dark' ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M10 2a.75.75 0 01.75.75V4a.75.75 0 01-1.5 0V2.75A.75.75 0 0110 2zM15.657 4.343a.75.75 0 011.06 1.06l-1.06 1.06a.75.75 0 11-1.06-1.06l1.06-1.06zM18 10a.75.75 0 01-.75.75H16a.75.75 0 010-1.5h1.25A.75.75 0 0118 10zM15.657 15.657a.75.75 0 00-1.06 1.06l1.06 1.06a.75.75 0 101.06-1.06l-1.06-1.06zM10 16a.75.75 0 01-.75.75V18a.75.75 0 011.5 0v-1.25A.75.75 0 0110 16zM4.343 15.657a.75.75 0 00-1.06-1.06L2.225 15.657a.75.75 0 101.06 1.06l1.058-1.06zM2 10a.75.75 0 01.75-.75H4a.75.75 0 010 1.5H2.75A.75.75 0 012 10zM4.343 4.343a.75.75 0 011.06-1.06L6.463 4.343a.75.75 0 11-1.06 1.06L4.343 4.343zM10 5.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z" />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M17.293 13.293A8 8 0 116.707 2.707a7 7 0 0010.586 10.586z" />
+              </svg>
+            )}
+          </button>
           {/* Desktop Auth Buttons / User */}
           <div className="hidden lg:flex items-center gap-3">
             {user ? (
@@ -200,6 +242,16 @@ const Navbar = () => {
               <li>
                 <NavLink to="/scholarships" className={navLinkClass}>
                   All Scholarships
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/blog" className={navLinkClass}>
+                  Blog
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/contact" className={navLinkClass}>
+                  Contact
                 </NavLink>
               </li>
 

@@ -12,7 +12,7 @@ const AllScholarships = () => {
     scholarshipCategory: '',
     sortBy: 'postDate',
     sortOrder: 'desc',
-    page: 1
+    page: 1,
   });
   const [totalPages, setTotalPages] = useState(1);
   const [countries, setCountries] = useState([]);
@@ -70,32 +70,40 @@ const AllScholarships = () => {
             placeholder="Search..."
             className="input input-bordered w-full"
             value={filters.search}
-            onChange={(e) => handleFilterChange('search', e.target.value)}
+            onChange={e => handleFilterChange('search', e.target.value)}
           />
           <select
             className="select select-bordered w-full"
             value={filters.country}
-            onChange={(e) => handleFilterChange('country', e.target.value)}
+            onChange={e => handleFilterChange('country', e.target.value)}
           >
             <option value="">All Countries</option>
             {countries.map(c => (
-              <option key={c} value={c}>{c}</option>
+              <option key={c} value={c}>
+                {c}
+              </option>
             ))}
           </select>
           <select
             className="select select-bordered w-full"
             value={filters.subjectCategory}
-            onChange={(e) => handleFilterChange('subjectCategory', e.target.value)}
+            onChange={e =>
+              handleFilterChange('subjectCategory', e.target.value)
+            }
           >
             <option value="">All Subjects</option>
             {subjects.map(s => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s}>
+                {s}
+              </option>
             ))}
           </select>
           <select
             className="select select-bordered w-full"
             value={filters.scholarshipCategory}
-            onChange={(e) => handleFilterChange('scholarshipCategory', e.target.value)}
+            onChange={e =>
+              handleFilterChange('scholarshipCategory', e.target.value)
+            }
           >
             <option value="">All Categories</option>
             <option value="Full fund">Full fund</option>
@@ -107,7 +115,7 @@ const AllScholarships = () => {
           <select
             className="select select-bordered"
             value={filters.sortBy}
-            onChange={(e) => handleFilterChange('sortBy', e.target.value)}
+            onChange={e => handleFilterChange('sortBy', e.target.value)}
           >
             <option value="postDate">Sort by Date</option>
             <option value="applicationFees">Sort by Fees</option>
@@ -115,7 +123,7 @@ const AllScholarships = () => {
           <select
             className="select select-bordered"
             value={filters.sortOrder}
-            onChange={(e) => handleFilterChange('sortOrder', e.target.value)}
+            onChange={e => handleFilterChange('sortOrder', e.target.value)}
           >
             <option value="desc">Descending</option>
             <option value="asc">Ascending</option>
@@ -134,12 +142,15 @@ const AllScholarships = () => {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {scholarships.map((scholarship) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {scholarships.map(scholarship => (
               <div key={scholarship._id} className="card bg-base-100 shadow-xl">
                 <figure>
-                  <img 
-                    src={scholarship.universityImage || 'https://via.placeholder.com/400'} 
+                  <img
+                    src={
+                      scholarship.universityImage ||
+                      'https://via.placeholder.com/400'
+                    }
                     alt={scholarship.universityName}
                     className="h-48 w-full object-cover"
                   />
@@ -148,15 +159,22 @@ const AllScholarships = () => {
                   <h2 className="card-title">{scholarship.scholarshipName}</h2>
                   <p>{scholarship.universityName}</p>
                   <p className="text-sm text-gray-500">
-                    {scholarship.universityCity}, {scholarship.universityCountry}
+                    {scholarship.universityCity},{' '}
+                    {scholarship.universityCountry}
                   </p>
                   <p className="text-sm">
-                    <span className="badge badge-primary">{scholarship.degree}</span>
-                    <span className="badge badge-secondary ml-2">{scholarship.scholarshipCategory}</span>
+                    <span className="badge badge-primary">
+                      {scholarship.degree}
+                    </span>
+                    <span className="badge badge-secondary ml-2">
+                      {scholarship.scholarshipCategory}
+                    </span>
                   </p>
-                  <p className="font-semibold">Application Fee: ${scholarship.applicationFees}</p>
+                  <p className="font-semibold">
+                    Application Fee: ${scholarship.applicationFees}
+                  </p>
                   <div className="card-actions justify-end">
-                    <Link 
+                    <Link
                       to={`/scholarships/${scholarship._id}`}
                       className="btn btn-primary btn-sm"
                     >
@@ -195,4 +213,3 @@ const AllScholarships = () => {
 };
 
 export default AllScholarships;
-

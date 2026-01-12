@@ -61,9 +61,9 @@ const Home = () => {
       </section>
 
       {/* Top Scholarships */}
-      <section className="py-16 px-4 bg-gray-50">
+      <section className="py-16 px-4 bg-base-200">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-semibold text-center text-gray-800 mb-12">
+          <h2 className="text-3xl font-semibold text-center text-base-content mb-12">
             Top Scholarships
           </h2>
           {loading ? (
@@ -71,7 +71,7 @@ const Home = () => {
               <span className="loading loading-spinner loading-lg"></span>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {topScholarships.map((scholarship, index) => (
                 <motion.div
                   key={scholarship._id}
@@ -79,7 +79,7 @@ const Home = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
-                  <div className="card bg-white shadow-lg rounded-lg overflow-hidden transition-transform transform hover:scale-105">
+                  <div className="card bg-base-100 shadow-lg rounded-lg overflow-hidden transition-transform transform hover:scale-105">
                     <figure>
                       <img
                         src={
@@ -91,13 +91,13 @@ const Home = () => {
                       />
                     </figure>
                     <div className="card-body p-6">
-                      <h2 className="text-xl font-semibold text-gray-800">
+                      <h2 className="text-xl font-semibold text-base-content">
                         {scholarship.scholarshipName}
                       </h2>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-base-content/70">
                         {scholarship.universityName}
                       </p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-base-content/50">
                         {scholarship.universityCity},{' '}
                         {scholarship.universityCountry}
                       </p>
@@ -119,19 +119,19 @@ const Home = () => {
       </section>
 
       {/* Success Stories */}
-      <section className="py-16 px-4 bg-indigo-50">
+      <section className="py-16 px-4 bg-base-200">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-semibold text-center text-gray-800 mb-12">
+          <h2 className="text-3xl font-semibold text-center text-base-content mb-12">
             Success Stories
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
             {[1, 2, 3].map(i => (
               <div
                 key={i}
-                className="card bg-white shadow-lg rounded-lg overflow-hidden"
+                className="card bg-base-100 shadow-lg rounded-lg overflow-hidden"
               >
                 <div className="card-body p-6">
-                  <p className="italic text-gray-600 text-justify">
+                  <p className="italic text-base-content/70 text-justify">
                     "ScholarStream helped me find the perfect scholarship for my
                     Master's degree. The application process was smooth and I
                     got accepted!"
@@ -143,8 +143,12 @@ const Home = () => {
                       </div>
                     </div>
                     <div className="ml-4">
-                      <p className="font-semibold text-gray-800">Student {i}</p>
-                      <p className="text-sm text-gray-500">Masters Student</p>
+                      <p className="font-semibold text-base-content">
+                        Student {i}
+                      </p>
+                      <p className="text-sm text-base-content/60">
+                        Masters Student
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -155,9 +159,9 @@ const Home = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-base-100">
         <div className="container mx-auto max-w-3xl">
-          <h2 className="text-3xl font-semibold text-center text-gray-800 mb-12">
+          <h2 className="text-3xl font-semibold text-center text-base-content mb-12">
             Frequently Asked Questions
           </h2>
           <div className="space-y-6">
@@ -177,14 +181,14 @@ const Home = () => {
             ].map((faq, i) => (
               <div
                 key={i}
-                className="collapse collapse-plus bg-gray-100 rounded-lg"
+                className="collapse collapse-plus bg-base-200 rounded-lg"
               >
                 <input type="radio" name="faq-accordion" className="peer" />
-                <div className="collapse-title text-xl font-medium text-gray-800 peer-checked:bg-indigo-200">
+                <div className="collapse-title text-xl font-medium text-base-content peer-checked:bg-primary/20">
                   {faq.q}
                 </div>
-                <div className="collapse-content bg-white p-4 rounded-b-lg">
-                  <p className="text-gray-600">{faq.a}</p>
+                <div className="collapse-content bg-base-100 p-4 rounded-b-lg">
+                  <p className="text-base-content/70">{faq.a}</p>
                 </div>
               </div>
             ))}
